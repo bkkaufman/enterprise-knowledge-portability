@@ -3,4 +3,5 @@
 .venv/
 
 /patterns/authority-resolution.md
+/examples/document-authority-and-derivation/authority-resolution.example.json
 
