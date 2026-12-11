@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise knowledge portability</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f9f5;
+      --ink: #183338;
+      --muted: #4b6265;
+      --teal: #00695e;
+      --amber: #784c22;
+      --violet: #5f4c82;
+      --line: #758d8e;
+      --gap: 12px;
+      --mono: "IBM Plex Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--mono); }
+    main { max-width: 1000px; margin: auto; padding: 28px 32px; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    h1 { margin-bottom: 25px; font-size: clamp(28px, 4.3vw, 43px); line-height: 1.12; letter-spacing: -.06em; }
+    h2, h3 { font-size: 22px; line-height: 1.28; letter-spacing: -.045em; }
+    .model {
+      position: relative; padding: 22px 18px 16px; border: 1px solid #a1b5ad; border-radius: 7px;
+      background-image: radial-gradient(#c9d7d0 .8px, transparent .8px); background-size: 12px 12px;
+    }
+    .boundary {
+      position: absolute; top: 0; left: 18px; transform: translateY(-58%); padding: 0 8px;
+      background: var(--paper); color: var(--muted); font-size: 13px; letter-spacing: .07em; text-transform: uppercase;
+    }
+    .block { background: #fff; border: 1px solid; border-left-width: 4px; border-radius: 5px; }
+    .objects { padding: 14px 18px 16px; border-color: var(--teal); }
+    .objects header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 12px; }
+    .objects header h3 { color: var(--teal); }
+    .objects header p { color: var(--muted); font-size: 14px; }
+    .types { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+    .types li { grid-column: span 3; padding: 8px 11px; border: 1px solid #b6d2c9; border-radius: 3px; background: #f5faf6; }
+    .types li:nth-child(n+5) { grid-column: span 4; }
+    .types b, .types span { display: block; }
+    .types b { font-size: 17px; letter-spacing: -.04em; }
+    .types span { color: var(--muted); font-size: 14px; }
+
+    .stem { position: relative; height: 20px; color: var(--line); }
+    .stem::before, .branch::before { content: ""; position: absolute; left: 50%; height: 100%; border-left: 1px solid; }
+    .stem::after, .branch i::after {
+      content: ""; position: absolute; bottom: 1px; left: calc(50% - 2.5px); width: 5px; height: 5px;
+      border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg);
+    }
+    .relations, .governance { display: grid; grid-template-columns: minmax(242px, 29%) 1fr; align-items: center; gap: 12px; padding: 15px 18px; }
+    .relations h3, .governance h3 { font-size: 21px; }
+    .relations { border-color: #b28c62; }
+    .relations h3 { color: var(--amber); }
+    .edge { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .edge .arrow { color: var(--amber); }
+    .governance { border-color: #a196b8; }
+    .governance h3 { color: var(--violet); }
+    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+    .fields li { padding-left: 9px; border-left: 2px solid #d4cce0; }
+
+    .adapter {
+      width: fit-content; max-width: 100%; margin: auto; padding: 10px 26px; text-align: center;
+      background: #eff2f0; border: 1px dashed var(--line); border-radius: 5px;
+    }
+    .adapter p { font-size: 14px; color: var(--muted); }
+    .fan { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); position: relative; color: var(--line); }
+    .fan::before { content: ""; position: absolute; top: 0; left: 50%; height: 13px; border-left: 1px solid; }
+    .fan::after {
+      content: ""; position: absolute; top: 13px; left: calc((100% - 3 * var(--gap)) / 8);
+      right: calc((100% - 3 * var(--gap)) / 8); border-top: 1px solid;
+    }
+    .branch { position: relative; height: 30px; }
+    .branch::before { top: 13px; height: calc(100% - 13px); }
+    .destinations { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+    .destinations li { text-align: center; padding: 10px 6px; border: 1px solid #99abaa; border-radius: 4px; font-weight: 700; }
+
+    @media (max-width: 870px) {
+      .relations, .governance { grid-template-columns: 1fr; gap: 8px; }
+      .edge { justify-content: flex-start; gap: 12px; }
+    }
+    @media (max-width: 650px) {
+      main { padding: 20px 14px; }
+      .model { padding: 18px 10px 10px; }
+      .objects, .relations, .governance { padding: 12px; }
+      .types, .fields, .destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .types li, .types li:nth-child(n+5) { grid-column: auto; }
+      .types li:last-child { grid-column: 1 / -1; }
+      .types li { padding: 6px 8px; }
+      .types b { font-size: 15px; }
+      .edge { flex-wrap: wrap; gap: 5px; font-size: 14px; }
+      .adapter { padding: 9px 12px; }
+      .fan { display: block; height: 19px; }
+      .fan::before { height: 100%; }
+      .fan::after, .branch { display: none; }
+      .destinations { border: 1px solid #99abaa; border-radius: 4px; padding: 7px; gap: 6px; }
+      .destinations li { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Enterprise knowledge portability</h1>
+
+    <section class="model" aria-labelledby="model-title">
+      <h2 class="boundary" id="model-title">Repository reference model</h2>
+      <section class="objects block">
+        <header>
+          <h3>Portable knowledge objects</h3>
+          <p>Stable ID, object type, and lifecycle status</p>
+        </header>
+        <ul class="types">
+          <li><b>Policies</b><span>Rules and obligations</span></li>
+          <li><b>Controls</b><span>Checks and evidence</span></li>
+          <li><b>Systems</b><span>Software and services</span></li>
+          <li><b>Owners</b><span>Accountable roles</span></li>
+          <li><b>Business capabilities</b><span>Functions and activities</span></li>
+          <li><b>Jurisdictions</b><span>Legal or geographic scope</span></li>
+          <li><b>Document artifacts</b><span>Exports, copies, and summaries</span></li>
+        </ul>
+      </section>
+      <div class="stem" aria-hidden="true"></div>
+      <section class="relations block">
+        <h3>Relationship records</h3>
+        <p class="edge"><span>Source object</span> <span class="arrow" aria-hidden="true">→</span> <span>Relationship type</span> <span class="arrow" aria-hidden="true">→</span> <span>Target object</span></p>
+      </section>
+      <div class="stem" aria-hidden="true"></div>
+      <section class="governance block">
+        <h3>Governance patterns</h3>
+        <ul class="fields">
+          <li>Source authority</li>
+          <li>Permissions</li>
+          <li>Version history</li>
+          <li>Provenance</li>
+          <li>Effective dates</li>
+          <li>Conflicts</li>
+        </ul>
+      </section>
+    </section>
+
+    <div class="stem" aria-hidden="true"></div>
+    <section class="adapter">
+      <h2>Downstream adapters</h2>
+      <p>Each application supplies its own.</p>
+    </section>
+    <div class="fan" aria-hidden="true">
+      <span class="branch"><i></i></span><span class="branch"><i></i></span>
+      <span class="branch"><i></i></span><span class="branch"><i></i></span>
+    </div>
+    <ul class="destinations" aria-label="Downstream systems">
+      <li>AI models</li>
+      <li>Retrieval systems</li>
+      <li>Workflow tools</li>
+      <li>Agent runtimes</li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,16 +1,25 @@
 # Enterprise Knowledge Portability
 
-Enterprise knowledge should remain understandable, authoritative, and reusable when models, vendors, applications, and workflows change.
+This repository defines a common structure for enterprise knowledge records and their relationships so different applications can use the same source.
 
-This repository is a public reference implementation for structuring enterprise knowledge outside any single AI model, application database, retrieval index, workflow engine, or vendor-specific agent memory system.
+## Overview
 
-The repository also includes an [Open Knowledge Format example](mappings/okf/README.md), showing how the same portable policy record can be represented as an OKF v0.1 Draft bundle without making OKF the canonical source model.
+Teams rely on enterprise knowledge to decide which requirements apply, who has authority to act, policy, and other cases where documented knowledge is essential. When two or more systems have different versions of the same record, the answer used can depend on which system someone checks, or what they have access to.
+
+[![Portable knowledge objects include policies, controls, business capabilities, systems, owners, jurisdictions, and document artifacts. Relationship records connect them. Governance patterns cover authority, provenance, permissions, versions, and conflicts. Downstream adapters connect the records to AI models, retrieval systems, workflow tools, and agent runtimes.](docs/diagrams/knowledge-portability.png)](docs/diagrams/knowledge-portability.png)
+
+[Portability model](docs/portability-model.md) · [Record schemas](schemas/README.md) · [Diagram source (HTML)](docs/diagrams/knowledge-portability.html)
 
 ## The Enterprise Challenge
 
 Enterprises often encode important operating knowledge in places that are hard to move: policy portals, control libraries, ticket workflows, application tables, knowledge bases, retrieval indexes, prompts, and agent memory stores. When the organization changes models, vendors, applications, or workflows, that knowledge can lose context, authority, provenance, permissions, effective dates, and relationships to the controls or systems that make it operational.
 
-This migration cost often comes with a deeper operational problem: teams can no longer tell which records are authoritative, which version applies, what a record depends on, who owns it, what evidence supports it, or whether a downstream AI or automation system is allowed to use it.
+The migration cost often comes with some deep operational problems
+
+- teams cannot determine which records are authoritative
+- determining the latest version, on what a record depends
+- Supporting evidence, relations, and where contradictions occur
+- whether a downstream AI, systems, or applications are allowed to use it
 
 [Content Becomes Cheaper; Truth Gets More Expensive](https://bradkaufman.com/writing/content-becomes-cheaper-truth-gets-more-expensive) provides background on the copies, summaries, and generated content problem. It is context for the problem, not a schema specification for this repository.
 
@@ -33,37 +42,13 @@ In this repository, portable knowledge has:
 
 ## What This Repository Demonstrates
 
-The first release demonstrates a small synthetic domain: enterprise policy and control management for a fictional regulated company.
+The first release covers enterprise policy and control management.
 
 It includes portable records for policies, controls, business capabilities, systems, owners, jurisdictions, effective dates, superseded versions, source authority, permissions, provenance, conflicting records, and relationships between policies and operational controls.
 
 It also includes a document authority example showing how portable records can distinguish authoritative records from copies and derivatives by preserving authority, applicability, effective dates, supersession, provenance, lineage, permissions, and verification metadata. The model does not determine factual truth by itself; an organization must define authority and governance rules, which the records then preserve and expose to downstream systems.
 
 The repository does not implement an ontology, RDF model, OWL model, SHACL validation layer, graph database, vector database, retrieval pipeline, or agent framework. Those may be downstream implementation choices, but they are not the source representation.
-
-## Overview
-
-```mermaid
-flowchart TD
-  A[Portable knowledge objects] --> B[Policies]
-  A --> C[Controls]
-  A --> D[Business capabilities]
-  A --> E[Systems]
-  A --> F[Owners and jurisdictions]
-  A --> N[Document artifacts]
-  B --> G[Relationship records]
-  C --> G
-  D --> G
-  E --> G
-  F --> G
-  N --> G
-  G --> H[Authority, provenance, permissions, versions, conflicts]
-  H --> I[Downstream adapters]
-  I --> J[AI models]
-  I --> K[Retrieval systems]
-  I --> L[Workflow tools]
-  I --> M[Agent runtimes]
-```
 
 ## Repository Map
 
@@ -79,7 +64,7 @@ flowchart TD
 | Relationship schema | [schemas/relationship.schema.json](schemas/relationship.schema.json) | Defines relationships between portable records. |
 | Document artifact schema | [schemas/document-artifact.schema.json](schemas/document-artifact.schema.json) | Defines exports, copies, summaries, translations, attachments, and generated documents that represent or derive from knowledge objects. |
 | Format mappings | [mappings/canonical-json.md](mappings/canonical-json.md) | Shows how the reference JSON objects can be projected into other formats. |
-| Worked example | [examples/policy-and-controls/README.md](examples/policy-and-controls/README.md) | Shows the synthetic policy and control management domain. |
+| Worked example | [examples/policy-and-controls/README.md](examples/policy-and-controls/README.md) | Shows how policies relate to controls, systems, and owners. |
 | Document authority example | [examples/document-authority-and-derivation/README.md](examples/document-authority-and-derivation/README.md) | Shows how to resolve authority when copies and derivatives exist. |
 | Authoritative source pattern | [patterns/authoritative-source.md](patterns/authoritative-source.md) | Describes how records identify the authority that asserts them. |
 | Document authority pattern | [patterns/document-authority-and-derivation.md](patterns/document-authority-and-derivation.md) | Describes knowledge objects, artifacts, lineage, fingerprints, and scoped authority. |
@@ -100,7 +85,7 @@ It is also intended for reviewers who need to understand where authority, permis
 
 ## Scope And Limitations
 
-This repository provides public reference patterns and synthetic example files. It is not a compliance framework, legal interpretation, policy authoring system, access control implementation, data catalog, model memory service, or production control library.
+This repository provides public reference patterns and example files. It is not a compliance framework, legal interpretation, policy authoring system, access control implementation, data catalog, model memory service, or production control library.
 
 The examples are intentionally small. They are designed to show structure and boundaries, not to model a complete regulated enterprise or a complete control environment.
 
@@ -128,13 +113,13 @@ This repository includes a concrete **Open Knowledge Format** implementation.
 
 The example projects the existing canonical JSON policy and control records into an OKF v0.1 Draft bundle. The bundle contains an `index.md` file and Markdown knowledge concepts with YAML frontmatter.
 
-A minimal OKF concept in this repository looks like this:
+A policy concept can use the following frontmatter.
 
 ```yaml
 ---
 type: Policy
-title: Synthetic Access Review Policy
-description: A synthetic policy requiring periodic review of access to example business systems.
+title: Access review policy
+description: Requires periodic review of access to business systems.
 resource: ../sources/access-review-policy-source.md
 ---
 ```
@@ -146,22 +131,20 @@ The OKF worked example is self-contained: provenance and evidence references poi
 Explore the example:
 
 - [OKF mapping overview](mappings/okf/README.md)
-- [OKF bundle index](mappings/okf/bundle/index.md)
-- [OKF policy concept](mappings/okf/bundle/policies/policy-access-review-synthetic.md)
-- [OKF control concept](mappings/okf/bundle/controls/control-quarterly-access-review-synthetic.md)
+- [OKF bundle index with links to the policy and control](mappings/okf/bundle/index.md)
 - [Field mapping table](mappings/okf/mapping-table.md)
 - [Canonical JSON source object](examples/schema-examples/policy.example.json)
 - [Canonical JSON control source object](examples/schema-examples/control.example.json)
 
-The bundle also shows a relationship in both directions: the policy links to the control it requires, and the [control displays the policy as an incoming relationship](mappings/okf/bundle/controls/control-quarterly-access-review-synthetic.md#incoming-relationships).
+The policy page links to the control it requires. The control page lists the policy under incoming relationships.
 
 The OKF representation is a projection of the canonical knowledge objects. It demonstrates how OKF can carry portable knowledge while also making clear which governance semantics map directly, which map partially, and which remain outside the current OKF specification.
 
-## Vendor Neutral And Synthetic
+## Vendor neutrality and example data
 
 This repository is vendor neutral. It does not depend on any AI provider, model provider, cloud provider, application vendor, vector database, graph database, workflow system, or agent framework.
 
-All examples are synthetic. The fictional company, records, identifiers, systems, authorities, jurisdictions, source artifacts, and URLs are public examples only. The examples are not production systems and do not represent a real organization.
+The company and records in the examples are fictional.
 
 ## Enterprise AI Architecture Notes
 
